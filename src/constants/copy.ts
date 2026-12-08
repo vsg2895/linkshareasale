@@ -326,6 +326,11 @@ export const COPY = {
     title: 'The weekly markdowns.',
     subtitle: 'New casinos on the rail, the coupons worth clipping, and any tag that changed — one short email.',
     placeholder: 'you@example.com',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     // The two halves of the line in the HEADER STRIP — a band directly under
     // the header, outside it, so it scrolls away once it has been seen.
