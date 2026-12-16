@@ -240,7 +240,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               take their own width above it, so a full-measure card never grows a
               full-measure button. */}
           <header className="mt-6 flex flex-col gap-7 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)] sm:p-9">
-            <div className="flex flex-col items-stretch gap-3 sm:items-start">
+            <div className="flex flex-col items-stretch gap-3 sm:w-fit">
               {/* An EXPIRED offer keeps its page — the URL stays valid and the
                   terms stay readable — but it is never presented as claimable:
                   the CTA becomes a plain statement, so a visitor who followed an
