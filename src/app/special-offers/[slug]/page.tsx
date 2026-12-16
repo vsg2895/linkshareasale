@@ -221,10 +221,60 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <span className="font-semibold text-ink">{offer.title}</span>
           </nav>
 
-          {/* The offer's card — the mockup's `.side`: type and casino, the
-              title, the rating and who offers it, the amount, then Claim (or
-              the expired notice) and the way to the casino's review. */}
-          <header className="mt-6 grid gap-7 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)] sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-10">
+          {/* THE BANNER — the artwork whole in a 16:6 frame on an ink ground
+              with a 2px ink edge, with the barcode showing in the letterbox
+              `object-contain` leaves. See the same block on the casino page
+              for why the mockup's giant "SALE" is not there. */}
+          {banner && (
+            <div className="relative mt-6 aspect-[16/6] overflow-hidden rounded-2xl border-2 border-ink bg-navy">
+              <span aria-hidden className="barcode absolute inset-x-8 bottom-6 h-10 opacity-25" />
+              <Image src={banner} alt={offer.title} fill className="relative object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
+            </div>
+          )}
+
+          {/* CLAIM FIRST, straight under the artwork, then the title, the rating
+              and the amount — the same order on a phone and on a desktop
+              (reordered 2026-12-16). This card used to split into text | CTA from
+              lg, which left the button three or four blocks below the artwork on a
+              phone. One column now at every width; the buttons stretch below sm and
+              take their own width above it, so a full-measure card never grows a
+              full-measure button. */}
+          <header className="mt-6 flex flex-col gap-7 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)] sm:p-9">
+            <div className="flex flex-col items-stretch gap-3 sm:items-start">
+              {/* An EXPIRED offer keeps its page — the URL stays valid and the
+                  terms stay readable — but it is never presented as claimable:
+                  the CTA becomes a plain statement, so a visitor who followed an
+                  old link understands why there is nothing to press. */}
+              {offer.terms?.expired ? (
+                <p className="rounded-xl border-2 border-ink bg-surface px-5 py-4 text-sm font-semibold text-ink-soft">
+                  This offer ended
+                  {offer.terms.expires_at ? (
+                    <> on <time dateTime={offer.terms.expires_at}>{offer.terms.expires_at}</time></>
+                  ) : null}
+                  . It is no longer available to claim.{' '}
+                  <Link href="/special-offers" className="font-bold text-brand underline underline-offset-2 hover:text-ink">
+                    See current offers
+                  </Link>
+                </p>
+              ) : (
+                showClaim && (
+                  <a
+                    href={offer.affiliate_url!}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    className="btn-or w-full"
+                  >
+                    {COPY.specialOffers.claim}
+                  </a>
+                )
+              )}
+              {offer.casino && (
+                <Link href={`/casinos/${offer.casino.slug}`} className="btn-ln w-full">
+                  Read the full review <span aria-hidden>→</span>
+                </Link>
+              )}
+            </div>
+
             <div className="flex min-w-0 flex-col gap-3">
               {kicker && <p className="lbl text-[13px] text-brand">{kicker}</p>}
               <h1 className="font-display text-[clamp(30px,4.8vw,54px)] text-ink [overflow-wrap:anywhere]">
@@ -261,61 +311,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                 </p>
               )}
             </div>
-
-            <div className="flex flex-col gap-3">
-              {/* An EXPIRED offer keeps its page — the URL stays valid and the
-                  terms stay readable — but it is never presented as claimable:
-                  the CTA becomes a plain statement, so a visitor who followed an
-                  old link understands why there is nothing to press. */}
-              {offer.terms?.expired ? (
-                <p className="rounded-xl border-2 border-ink bg-surface px-5 py-4 text-sm font-semibold text-ink-soft">
-                  This offer ended
-                  {offer.terms.expires_at ? (
-                    <> on <time dateTime={offer.terms.expires_at}>{offer.terms.expires_at}</time></>
-                  ) : null}
-                  . It is no longer available to claim.{' '}
-                  <Link href="/special-offers" className="font-bold text-brand underline underline-offset-2 hover:text-ink">
-                    See current offers
-                  </Link>
-                </p>
-              ) : (
-                showClaim && (
-                  <a
-                    href={offer.affiliate_url!}
-                    target="_blank"
-                    rel="nofollow sponsored noopener"
-                    className="btn-or w-full"
-                  >
-                    {COPY.specialOffers.claim}
-                  </a>
-                )
-              )}
-              {offer.casino && (
-                <Link href={`/casinos/${offer.casino.slug}`} className="btn-ln w-full">
-                  Read the full review <span aria-hidden>→</span>
-                </Link>
-              )}
-              <p className="mono text-[12px] text-muted">
-                18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
-                depositing.{' '}
-                <Link href="/responsible-gambling" className="font-bold text-brand underline underline-offset-2 hover:text-ink">
-                  Play responsibly
-                </Link>
-                .
-              </p>
-            </div>
           </header>
-
-          {/* THE BANNER — the artwork whole in a 16:6 frame on an ink ground
-              with a 2px ink edge, with the barcode showing in the letterbox
-              `object-contain` leaves. See the same block on the casino page
-              for why the mockup's giant "SALE" is not there. */}
-          {banner && (
-            <div className="relative mt-6 aspect-[16/6] overflow-hidden rounded-2xl border-2 border-ink bg-navy">
-              <span aria-hidden className="barcode absolute inset-x-8 bottom-6 h-10 opacity-25" />
-              <Image src={banner} alt={offer.title} fill className="relative object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
-            </div>
-          )}
 
           {offer.terms && <BonusTerms terms={offer.terms} />}
 
@@ -367,6 +363,19 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </ul>
             </section>
           )}
+
+          {/* The 18+ / T&Cs line CLOSES the page (moved here 2026-12-16).
+              It used to sit under the Claim button, inside the offer card; the
+              owner asked for it at the foot of the page. Same words, same link,
+              still in the indexed HTML — only the position moved. */}
+          <p className="mt-12 mono text-[12px] text-muted">
+            18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
+            depositing.{' '}
+            <Link href="/responsible-gambling" className="font-bold text-brand underline underline-offset-2 hover:text-ink">
+              Play responsibly
+            </Link>
+            .
+          </p>
         </div>
       </main>
     </>

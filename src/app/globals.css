@@ -79,7 +79,7 @@
    UNLAYERED, so they beat any Tailwind utility (Tailwind 4 puts its own in
    `@layer utilities`). A `rounded-*`, `bg-*`, `h-*` or `px-*` on an element
    carrying one of them silently does nothing. **Size a button with
-   `.btn-sm` or `.btn-xs`, never with a utility** — this has bitten six
+   `.btn-sm`, `.btn-xs` or `.btn-2xs`, never with a utility** — this has bitten six
    sibling sites and cost one of them a button sliced in half by
    `overflow-x: clip`. */
 
@@ -265,7 +265,7 @@ body {
    model on this site and it is on every pressable thing.
 
    UNLAYERED, so a `bg-*`, `rounded-*`, `h-*` or `px-*` on the element loses
-   to these. Size with `.btn-sm` / `.btn-xs`, never a utility — see the
+   to these. Size with `.btn-sm` / `.btn-xs` / `.btn-2xs`, never a utility — see the
    header note. */
 .btn-or,
 .btn-ln,
@@ -392,6 +392,20 @@ body {
 }
 .btn-xs:hover {
   box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+/* Smaller again, and only the cookie banner uses it: that card is deliberately
+   a thin band along the bottom edge, so its two buttons give up the 44px the
+   rest of the site keeps. Still well over the 24px WCAG 2.5.8 minimum. The
+   offset shrinks with the button, or a 36px block carries a 3px slab. */
+.btn-2xs {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+.btn-2xs:hover {
+  box-shadow: 3px 3px 0 var(--color-ink);
 }
 
 /* Kept so the shared vocabulary resolves. `btn-flat` means "do not travel" —
