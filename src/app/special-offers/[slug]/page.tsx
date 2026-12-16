@@ -221,17 +221,6 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <span className="font-semibold text-ink">{offer.title}</span>
           </nav>
 
-          {/* THE BANNER — the artwork whole in a 16:6 frame on an ink ground
-              with a 2px ink edge, with the barcode showing in the letterbox
-              `object-contain` leaves. See the same block on the casino page
-              for why the mockup's giant "SALE" is not there. */}
-          {banner && (
-            <div className="relative mt-6 aspect-[16/6] overflow-hidden rounded-2xl border-2 border-ink bg-navy">
-              <span aria-hidden className="barcode absolute inset-x-8 bottom-6 h-10 opacity-25" />
-              <Image src={banner} alt={offer.title} fill className="relative object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
-            </div>
-          )}
-
           {/* The offer's card — the mockup's `.side`: type and casino, the
               title, the rating and who offers it, the amount, then Claim (or
               the expired notice) and the way to the casino's review. */}
@@ -316,6 +305,17 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </p>
             </div>
           </header>
+
+          {/* THE BANNER — the artwork whole in a 16:6 frame on an ink ground
+              with a 2px ink edge, with the barcode showing in the letterbox
+              `object-contain` leaves. See the same block on the casino page
+              for why the mockup's giant "SALE" is not there. */}
+          {banner && (
+            <div className="relative mt-6 aspect-[16/6] overflow-hidden rounded-2xl border-2 border-ink bg-navy">
+              <span aria-hidden className="barcode absolute inset-x-8 bottom-6 h-10 opacity-25" />
+              <Image src={banner} alt={offer.title} fill className="relative object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
+            </div>
+          )}
 
           {offer.terms && <BonusTerms terms={offer.terms} />}
 
