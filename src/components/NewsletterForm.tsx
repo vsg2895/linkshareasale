@@ -141,7 +141,7 @@ export default function NewsletterForm({
           // height: the field gives way (`min-w-0` plus `flex-1`) and the key
           // tightens its padding, leaving a ~230px field at 375px, which is
           // wider than most addresses people type.
-          className="relative flex flex-row gap-2.5"
+          className="relative flex flex-col gap-2.5 sm:flex-row"
           aria-label={`${COPY.newsletter.title} ${COPY.newsletter.subtitle}`}
         >
 
