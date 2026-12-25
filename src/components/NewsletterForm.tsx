@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -190,57 +190,60 @@ export default function NewsletterForm({
               pointerEvents: 'none',
             }}
           />
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full sm:w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            // 48px in BOTH tones. `compact` means "no intro", not "small":
-            // the sibling sites shrink the field to 42px for a header pill,
-            // and 42px is under the 44px tap target.
-            // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
-            // The band form is `flex-col` on a phone and only becomes a row
-            // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
-            // to the MAIN axis — so in column mode it zeroed the field's
-            // HEIGHT, and the `h-12` beside it lost: the subscribe field
-            // shipped 22.5px tall on a phone, half its size and half the tap
-            // target. In row mode it is still needed, or `w-full` takes the
-            // whole line and pushes the key out. So it applies only from the
-            // width the form actually becomes a row.
-            //
-            // A HOLE CUT IN WHATEVER IT SITS ON — white in the yellow band,
-            // paper in the white card. That is the mockup's own idea for a
-            // field inside a coloured strip, and it needs two sets of colours
-            // here because this form lands on two grounds (see `tone`).
-            //
-            // The border is the site's own 2px of INK at 18.42:1 rather than
-            // a hairline, so a field is built exactly like every other
-            // control here and no `line-strong` is needed anywhere.
-            //
-            // Heights are pinned to the BUTTON beside them — 46 against
-            // `.btn-sm`, 54 against the full `.btn` — because those classes
-            // are unlayered and pin their own `min-height`, so a field set to
-            // some other number would simply be short of its neighbour for
-            // ever.
-            //
-            // The focus outline is 3px of the YELLOW, offset 2px, which is
-            // the mockup's own on its `select` and is the one state colour
-            // that reads against both the white and the ink.
-            className={
-              onBar
-                ? 'h-[46px] w-full min-w-0 sm:flex-1 rounded-xl border-2 border-ink bg-white px-3.5 text-[15px] font-medium text-ink placeholder:text-muted focus:outline-[3px] focus:outline-offset-2 focus:outline-ink'
-                : 'h-[54px] w-full min-w-0 sm:flex-1 rounded-xl border-2 border-ink bg-cream px-4 text-[15px] font-medium text-ink placeholder:text-muted focus:outline-[3px] focus:outline-offset-2 focus:outline-ink'
-            }
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper mirrors the width the field
+              carries, so the row lays out exactly as it did. */}
+          <span className="relative flex items-center min-w-0 sm:flex-1">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              // 48px in BOTH tones. `compact` means "no intro", not "small":
+              // the sibling sites shrink the field to 42px for a header pill,
+              // and 42px is under the 44px tap target.
+              // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
+              // The band form is `flex-col` on a phone and only becomes a row
+              // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
+              // to the MAIN axis — so in column mode it zeroed the field's
+              // HEIGHT, and the `h-12` beside it lost: the subscribe field
+              // shipped 22.5px tall on a phone, half its size and half the tap
+              // target. In row mode it is still needed, or `w-full` takes the
+              // whole line and pushes the key out. So it applies only from the
+              // width the form actually becomes a row.
+              //
+              // A HOLE CUT IN WHATEVER IT SITS ON — white in the yellow band,
+              // paper in the white card. That is the mockup's own idea for a
+              // field inside a coloured strip, and it needs two sets of colours
+              // here because this form lands on two grounds (see `tone`).
+              //
+              // The border is the site's own 2px of INK at 18.42:1 rather than
+              // a hairline, so a field is built exactly like every other
+              // control here and no `line-strong` is needed anywhere.
+              //
+              // Heights are pinned to the BUTTON beside them — 46 against
+              // `.btn-sm`, 54 against the full `.btn` — because those classes
+              // are unlayered and pin their own `min-height`, so a field set to
+              // some other number would simply be short of its neighbour for
+              // ever.
+              //
+              // The focus outline is 3px of the YELLOW, offset 2px, which is
+              // the mockup's own on its `select` and is the one state colour
+              // that reads against both the white and the ink.
+              className={
+                onBar
+                  ? 'h-[46px] w-full min-w-0 sm:flex-1 rounded-xl border-2 border-ink bg-white px-3.5 text-[15px] font-medium text-ink placeholder:text-muted focus:outline-[3px] focus:outline-offset-2 focus:outline-ink'
+                  : 'h-[54px] w-full min-w-0 sm:flex-1 rounded-xl border-2 border-ink bg-cream px-4 text-[15px] font-medium text-ink placeholder:text-muted focus:outline-[3px] focus:outline-offset-2 focus:outline-ink'
+              }
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
