@@ -52,7 +52,7 @@ export default function BonusGroups({ sections }: { sections: BonusSection[] }) 
             >
               {section.name}
               <span className="sr-only">
-                {' '}— {section.offers_count}{' '}
+                {' '}— showing {section.offers.length} of {section.offers_count}{' '}
                 {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
               </span>
             </h3>
