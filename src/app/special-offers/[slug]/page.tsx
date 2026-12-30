@@ -394,7 +394,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                 </Link>
               </div>
               <ul className="mt-6 overflow-hidden rounded-2xl border-2 border-ink bg-paper" role="list">
-                {moreOffers.map((o) => <OfferRow key={o.id} offer={o} heading="h3" />)}
+                {moreOffers.map((o) => <OfferRow key={o.id} offer={o} heading="h3" cta={copy?.more_card_cta} />)}
               </ul>
             </section>
           )}
